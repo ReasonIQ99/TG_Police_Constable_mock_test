@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TG Police Constable Mock Test 2026</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --bg:#f4f6fa;
+  --brand:#0b5d4b; --brand2:#0e7a61; --accent:#f59e0b;
+  --green:#16a34a; --red:#dc2626; --blue:#2563eb; --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button{font:inherit;cursor:pointer}
+.hidden{display:none !important}
+
+/* Start */
+.start-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top right,#d9f2ea,transparent 45%),radial-gradient(circle at bottom left,#fde8c8,transparent 40%)}
+.start-card{max-width:760px;width:100%;background:var(--card);border-radius:20px;padding:40px;box-shadow:0 20px 50px rgba(15,23,42,.10);border:1px solid #eef1f6}
+.badge{display:inline-block;background:#e6f4ef;color:var(--brand);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+h1{font-size:30px;line-height:1.2;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:19px}
+.stat span{font-size:12px;color:var(--muted)}
+.rules{background:#fffbf0;border:1px solid #fde9b8;border-radius:12px;padding:18px 20px;margin-bottom:26px}
+.rules h3{font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;color:#92400e}
+.rules li{font-size:14px;margin-left:18px;color:#4b5563;margin-bottom:5px}
+.btn{border:none;border-radius:12px;padding:13px 26px;font-weight:700;background:var(--brand);color:#fff;transition:.15s;font-size:15px}
+.btn:hover{background:var(--brand2);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--red)}
+.btn.small{padding:8px 14px;font-size:13px;border-radius:9px}
+
+/* Exam */
+.exam{min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top-left{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.top-title b{display:block;font-size:14px}
+.top-title span{font-size:11px;color:var(--muted)}
+.timer{display:flex;align-items:center;gap:8px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:10px;padding:7px 14px;font-weight:800;font-variant-numeric:tabular-nums;font-size:16px}
+.timer.warn{background:#fef2f2;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.65}}
+.layout{flex:1;display:grid;grid-template-columns:1fr 280px;gap:18px;padding:18px;max-width:1280px;width:100%;margin:0 auto}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;min-height:460px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:12px;color:var(--muted)}
+.pill{background:#eef6f3;color:var(--brand);padding:4px 10px;border-radius:999px;font-weight:700;font-size:11px}
+.qtext{font-size:17px;font-weight:600;margin-bottom:20px;line-height:1.55}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.12s;background:#fff}
+.option:hover{border-color:#9cd3c4;background:#f9fdfb}
+.option.selected{border-color:var(--brand);background:#ecf8f4;box-shadow:0 0 0 1px var(--brand) inset}
+.option .key{flex:0 0 26px;height:26px;border-radius:7px;background:#f3f4f6;display:grid;place-items:center;font-size:12px;font-weight:800;color:#374151}
+.option.selected .key{background:var(--brand);color:#fff}
+.option span.txt{font-size:14.5px;padding-top:2px}
+.qfoot{margin-top:auto;padding-top:20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.palette{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;height:fit-content;position:sticky;top:76px}
+.palette h3{font-size:13px;margin-bottom:10px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:var(--muted);margin-bottom:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:330px;overflow:auto;padding-right:2px}
+.gbtn{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:7px;font-size:11px;font-weight:700;color:#4b5563}
+.gbtn.answered{background:#dcfce7;border-color:#86efac;color:#166534}
+.gbtn.review{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.gbtn.current{outline:2px solid var(--brand);outline-offset:1px}
+.gbtn.answered.review{background:linear-gradient(135deg,#dcfce7 50%,#fef3c7 50%)}
+.pal-actions{display:grid;gap:8px;margin-top:14px}
+
+/* Results */
+.dash{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.dash-head h2{font-size:26px}
+.dash-head p{color:var(--muted);font-size:14px}
+.score-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;gap:12px;margin-bottom:18px}
+.score-main{background:linear-gradient(135deg,#0b5d4b,#0e7a61);color:#fff;border-radius:16px;padding:22px}
+.score-main .num{font-size:40px;font-weight:800;line-height:1;margin:8px 0}
+.score-main small{opacity:.85;font-size:13px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.kpi .n{font-size:26px;font-weight:800}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.panel h3{font-size:17px;margin-bottom:4px}
+.panel .desc{font-size:13px;color:var(--muted);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid #f1f3f7;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.tag.good{background:#dcfce7;color:#166534}
+.tag.mid{background:#fef3c7;color:#92400e}
+.tag.bad{background:#fee2e2;color:#991b1b}
+.bar{height:8px;background:#f1f5f9;border-radius:99px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;border-radius:99px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.insight{border-radius:12px;padding:14px 16px;font-size:13.5px;margin-bottom:10px;border:1px solid}
+.insight.good{background:#f0fdf4;border-color:#bbf7d0}
+.insight.bad{background:#fef2f2;border-color:#fecaca}
+.insight.neutral{background:#eff6ff;border-color:#bfdbfe}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.review-item.correct{border-left:4px solid var(--green)}
+.review-item.wrong{border-left:4px solid var(--red)}
+.review-item.skip{border-left:4px solid #9ca3af}
+.rev-top{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.rev-q{font-size:14px;font-weight:600;margin-bottom:8px}
+.rev-opts{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.rev-opts div{padding:4px 8px;border-radius:6px}
+.rev-opts .right{background:#dcfce7;color:#166534;font-weight:600}
+.rev-opts .wrong{background:#fee2e2;color:#991b1b;text-decoration:line-through}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:600}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .palette{position:static;order:-1}
+  .grid{grid-template-columns:repeat(10,1fr);max-height:180px}
+  .score-row{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .start-card{padding:26px}
+  h1{font-size:24px}
+  .stats{grid-template-columns:1fr 1fr}
+  .qcard{padding:18px}
+  .grid{grid-template-columns:repeat(8,1fr)}
+  .score-row{grid-template-columns:1fr 1fr}
+  .score-main{grid-column:span 2}
+  table{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<div id="start" class="start-wrap">
+  <div class="start-card">
+    <div class="badge">TG Police Constable 2026</div>
+    <h1>Preliminary Written Test — Full Mock</h1>
+    <p class="sub">Intermediate standard, advanced-level practice paper based on the TSLPRB syllabus.</p>
+    <div class="stats">
+      <div class="stat"><b>200</b><span>Questions</span></div>
+      <div class="stat"><b>200</b><span>Maximum marks</span></div>
+      <div class="stat"><b>3:00</b><span>Hours</span></div>
+      <div class="stat"><b>−0.20</b><span>Per wrong answer</span></div>
+    </div>
+    <div class="rules">
+      <h3>Instructions</h3>
+      <ul>
+        <li>Each correct answer gives +1 mark; each wrong answer deducts 0.20 mark.</li>
+        <li>Unattempted questions carry no penalty.</li>
+        <li>Use the palette to navigate. Mark questions for review if unsure.</li>
+        <li>Your time per question is recorded for the speed analysis report.</li>
+        <li>The test auto-submits when the timer reaches zero.</li>
+      </ul>
+    </div>
+    <button class="btn" onclick="startExam()">Start Mock Test</button>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="exam" class="exam hidden">
+  <div class="topbar">
+    <div class="top-left">
+      <div class="logo">TG</div>
+      <div class="top-title"><b>Constable Prelims Mock</b><span id="progressText">Question 1 of 200</span></div>
+    </div>
+    <div class="timer" id="timer">03:00:00</div>
+  </div>
+  <div class="layout">
+    <div class="qcard">
+      <div class="qmeta">
+        <span class="pill" id="subjectPill">English</span>
+        <span id="qCounter">1 / 200</span>
+      </div>
+      <div class="qtext" id="qText"></div>
+      <div class="options" id="options"></div>
+      <div class="qfoot">
+        <button class="btn ghost small" onclick="clearResponse()">Clear</button>
+        <button class="btn ghost small" onclick="toggleReview()" id="reviewBtn">Mark for Review</button>
+        <div class="spacer"></div>
+        <button class="btn ghost small" onclick="prevQ()">Previous</button>
+        <button class="btn small" onclick="nextQ()">Save &amp; Next</button>
+        <button class="btn red small" onclick="askSubmit()">Submit</button>
+      </div>
+    </div>
+    <aside class="palette">
+      <h3>Question Palette</h3>
+      <div class="legend">
+        <span><i style="background:#dcfce7;border:1px solid #86efac"></i>Answered</span>
+        <span><i style="background:#fef3c7;border:1px solid #fcd34d"></i>Review</span>
+        <span><i style="background:#fff;border:1px solid #d1d5db"></i>Not visited</span>
+        <span><i style="background:#0b5d4b"></i>Current</span>
+      </div>
+      <div class="grid" id="palette"></div>
+      <div class="pal-actions">
+        <button class="btn ghost small" onclick="askSubmit()">Submit Test</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="dash hidden">
+  <div class="dash-head">
+    <div>
+      <h2>Student Dashboard</h2>
+      <p>TG Police Constable Prelims Mock 2026 · Detailed performance report</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn ghost small" onclick="window.print()">Print Report</button>
+      <button class="btn small" onclick="restart()">Take Test Again</button>
+    </div>
+  </div>
+
+  <div class="score-row">
+    <div class="score-main">
+      <small>Final Score</small>
+      <div class="num" id="rScore">0</div>
+      <small id="rScoreSub">out of 200</small>
+    </div>
+    <div class="kpi"><div class="n" id="rCorrect">0</div><div class="l">Correct</div></div>
+    <div class="kpi"><div class="n" id="rWrong">0</div><div class="l">Wrong (−0.20 each)</div></div>
+    <div class="kpi"><div class="n" id="rSkip">0</div><div class="l">Unattempted</div></div>
+    <div class="kpi"><div class="n" id="rAccuracy">0%</div><div class="l">Accuracy</div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h3>Strength &amp; Weakness Analysis</h3>
+      <p class="desc">Section-wise accuracy. Sections above 70% are strengths; below 50% need revision.</p>
+      <div id="insights"></div>
+    </div>
+    <div class="panel">
+      <h3>Speed Analysis</h3>
+      <p class="desc">How you paced yourself across the paper.</p>
+      <div id="speedBox"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Section-wise Performance</h3>
+    <p class="desc">Accuracy, marks and average time spent per section.</p>
+    <div style="overflow:auto">
+      <table>
+        <thead><tr><th>Section</th><th>Qs</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Accuracy</th><th>Marks</th><th>Avg time</th><th>Verdict</th></tr></thead>
+        <tbody id="sectionTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Individual Question Speed</h3>
+    <p class="desc">Time spent on every question, sorted in exam order. Red bars took longer than 90 seconds.</p>
+    <div style="overflow:auto;max-height:420px">
+      <table>
+        <thead><tr><th>#</th><th>Section</th><th>Result</th><th>Time</th><th style="width:45%">Pace</th></tr></thead>
+        <tbody id="speedTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Question-wise Review</h3>
+    <p class="desc">Your answer, the correct answer, and time taken for each question.</p>
+    <div class="filter-row">
+      <button class="chip active" data-f="all" onclick="filterReview('all',this)">All</button>
+      <button class="chip" data-f="wrong" onclick="filterReview('wrong',this)">Wrong</button>
+      <button class="chip" data-f="skip" onclick="filterReview('skip',this)">Skipped</button>
+      <button class="chip" data-f="correct" onclick="filterReview('correct',this)">Correct</button>
+    </div>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"s": "English", "q": "Choose the correctly spelt word.", "o": ["Occurrence", "Occurence", "Ocurrence", "Occurrance"], "a": 0}, {"s": "English", "q": "Select the synonym of 'audacious'.", "o": ["Bold", "Timid", "Cautious", "Ordinary"], "a": 0}, {"s": "English", "q": "Select the antonym of 'benevolent'.", "o": ["Malevolent", "Generous", "Kindly", "Charitable"], "a": 0}, {"s": "English", "q": "Fill in the blank: She has been working here ___ 2018.", "o": ["since", "for", "from", "by"], "a": 0}, {"s": "English", "q": "Choose the correct passive voice of 'They are building a bridge'.", "o": ["A bridge is being built by them", "A bridge was built by them", "A bridge has been built by them", "A bridge is built by them"], "a": 0}, {"s": "English", "q": "Identify the part with an error: He do not like coffee.", "o": ["He do", "not", "like", "coffee"], "a": 0}, {"s": "English", "q": "One word for 'a person who speaks many languages'.", "o": ["Polyglot", "Linguist", "Bilingual", "Orator"], "a": 0}, {"s": "English", "q": "Choose the correct article: He is ___ honest man.", "o": ["an", "a", "the", "no article"], "a": 0}, {"s": "English", "q": "Select the meaning of the idiom 'to bite the dust'.", "o": ["To fail or be defeated", "To eat quickly", "To work hard", "To apologize"], "a": 0}, {"s": "English", "q": "Fill in the blank: If I ___ rich, I would travel the world.", "o": ["were", "was", "am", "will be"], "a": 0}, {"s": "English", "q": "Choose the correct plural of 'criterion'.", "o": ["Criteria", "Criterions", "Criterias", "Criterion"], "a": 0}, {"s": "English", "q": "Select the synonym of 'meticulous'.", "o": ["Careful", "Careless", "Rude", "Quick"], "a": 0}, {"s": "English", "q": "Choose the correctly punctuated sentence.", "o": ["Where are you going, Ravi?", "Where are you going Ravi?", "Where, are you going Ravi.", "Where are you going Ravi!"], "a": 0}, {"s": "English", "q": "Fill in the blank: The teacher asked the students to ___ their homework.", "o": ["submit", "submits", "submitted", "submitting"], "a": 0}, {"s": "English", "q": "Select the antonym of 'scarce'.", "o": ["Abundant", "Rare", "Limited", "Few"], "a": 0}, {"s": "English", "q": "Identify the adverb in: He ran quickly to the station.", "o": ["quickly", "ran", "station", "He"], "a": 0}, {"s": "English", "q": "Choose the correct indirect speech: He said, 'I am busy.'", "o": ["He said that he was busy", "He said that I am busy", "He says that he is busy", "He said that he is busy"], "a": 0}, {"s": "English", "q": "Select the word that means 'fear of heights'.", "o": ["Acrophobia", "Claustrophobia", "Hydrophobia", "Xenophobia"], "a": 0}, {"s": "English", "q": "Fill in the blank: Neither of the boys ___ present.", "o": ["was", "were", "are", "have"], "a": 0}, {"s": "English", "q": "Choose the correct preposition: She is good ___ mathematics.", "o": ["at", "in", "on", "for"], "a": 0}, {"s": "English", "q": "Select the meaning of 'once in a blue moon'.", "o": ["Very rarely", "Very often", "At night", "Immediately"], "a": 0}, {"s": "English", "q": "Choose the correct form: By next year, he ___ his degree.", "o": ["will have completed", "will complete", "completed", "completes"], "a": 0}, {"s": "English", "q": "Select the synonym of 'pragmatic'.", "o": ["Practical", "Idealistic", "Emotional", "Theoretical"], "a": 0}, {"s": "English", "q": "Fill in the blank: Hardly had I reached the station ___ the train left.", "o": ["when", "than", "then", "that"], "a": 0}, {"s": "English", "q": "Choose the correctly matched pair of homophones.", "o": ["Cite - Site", "Cite - Sightless", "Site - Slight", "Cite - Cite"], "a": 0}, {"s": "Arithmetic", "q": "A number is increased by 20% and then decreased by 20%. The net change is:", "o": ["4% decrease", "No change", "4% increase", "2% decrease"], "a": 0}, {"s": "Arithmetic", "q": "The ratio of two numbers is 3:5 and their sum is 96. The larger number is:", "o": ["60", "36", "48", "72"], "a": 0}, {"s": "Arithmetic", "q": "A can finish a work in 12 days and B in 18 days. Working together, they finish it in:", "o": ["7.2 days", "6 days", "8 days", "9 days"], "a": 0}, {"s": "Arithmetic", "q": "The simple interest on Rs. 8,000 at 12% per annum for 2.5 years is:", "o": ["Rs. 2,400", "Rs. 2,000", "Rs. 2,880", "Rs. 1,920"], "a": 0}, {"s": "Arithmetic", "q": "A train 150 m long crosses a pole in 15 seconds. Its speed is:", "o": ["36 km/h", "30 km/h", "45 km/h", "54 km/h"], "a": 0}, {"s": "Arithmetic", "q": "The average of 5 numbers is 28. If one number is removed, the average becomes 25. The removed number is:", "o": ["40", "35", "30", "45"], "a": 0}, {"s": "Arithmetic", "q": "A sum doubles in 8 years at simple interest. The rate of interest is:", "o": ["12.5%", "10%", "8%", "15%"], "a": 0}, {"s": "Arithmetic", "q": "The compound interest on Rs. 10,000 at 10% per annum for 2 years is:", "o": ["Rs. 2,100", "Rs. 2,000", "Rs. 1,100", "Rs. 2,200"], "a": 0}, {"s": "Arithmetic", "q": "If 15% of a number is 45, the number is:", "o": ["300", "250", "350", "400"], "a": 0}, {"s": "Arithmetic", "q": "The perimeter of a rectangle is 60 cm and its length is 18 cm. Its area is:", "o": ["216 sq cm", "180 sq cm", "240 sq cm", "200 sq cm"], "a": 0}, {"s": "Arithmetic", "q": "Two pipes fill a tank in 20 and 30 minutes. Together they fill it in:", "o": ["12 minutes", "10 minutes", "15 minutes", "25 minutes"], "a": 0}, {"s": "Arithmetic", "q": "A shopkeeper marks an item 40% above cost and gives a 10% discount. His profit percentage is:", "o": ["26%", "30%", "24%", "20%"], "a": 0}, {"s": "Arithmetic", "q": "The LCM of 12, 18 and 24 is:", "o": ["72", "36", "48", "144"], "a": 0}, {"s": "Arithmetic", "q": "The HCF of 84 and 126 is:", "o": ["42", "21", "14", "63"], "a": 0}, {"s": "Arithmetic", "q": "A boat travels 24 km downstream in 2 hours and returns in 3 hours. The speed of the stream is:", "o": ["2 km/h", "3 km/h", "4 km/h", "1 km/h"], "a": 0}, {"s": "Arithmetic", "q": "The value of 25% of 480 + 15% of 200 is:", "o": ["150", "140", "160", "130"], "a": 0}, {"s": "Arithmetic", "q": "A man invests Rs. 5,000 at 8% per annum compounded annually. The amount after 2 years is:", "o": ["Rs. 5,832", "Rs. 5,800", "Rs. 5,400", "Rs. 6,000"], "a": 0}, {"s": "Arithmetic", "q": "The diagonal of a square is 10 cm. Its area is:", "o": ["50 sq cm", "100 sq cm", "25 sq cm", "75 sq cm"], "a": 0}, {"s": "Arithmetic", "q": "If x + 1/x = 5, then x^2 + 1/x^2 equals:", "o": ["23", "25", "27", "21"], "a": 0}, {"s": "Arithmetic", "q": "The ages of A and B are in the ratio 4:7. After 5 years the ratio becomes 5:8. The present age of A is:", "o": ["20 years", "24 years", "28 years", "16 years"], "a": 0}, {"s": "Arithmetic", "q": "A sum of money becomes Rs. 6,600 in 2 years and Rs. 7,260 in 3 years at simple interest. The principal is:", "o": ["Rs. 5,400", "Rs. 5,000", "Rs. 6,000", "Rs. 5,600"], "a": 0}, {"s": "Arithmetic", "q": "The probability of getting a sum of 9 with two dice is:", "o": ["1/9", "1/6", "1/12", "5/36"], "a": 0}, {"s": "Arithmetic", "q": "A car covers 240 km in 4 hours. The time taken to cover 360 km at the same speed is:", "o": ["6 hours", "5 hours", "7 hours", "8 hours"], "a": 0}, {"s": "Arithmetic", "q": "The value of (0.6 x 0.6 + 0.4 x 0.4 + 2 x 0.6 x 0.4) is:", "o": ["1", "0.52", "0.16", "0.84"], "a": 0}, {"s": "Arithmetic", "q": "The difference between CI and SI on Rs. 20,000 at 5% for 2 years is:", "o": ["Rs. 50", "Rs. 100", "Rs. 200", "Rs. 25"], "a": 0}, {"s": "Arithmetic", "q": "A trader sells two articles at Rs. 1,000 each, gaining 10% on one and losing 10% on the other. His overall result is:", "o": ["1% loss", "No profit no loss", "1% profit", "2% loss"], "a": 0}, {"s": "Arithmetic", "q": "The smallest number which when divided by 12, 15 and 20 leaves remainder 5 is:", "o": ["65", "60", "55", "75"], "a": 0}, {"s": "Arithmetic", "q": "If 2x - 3y = 12 and x + y = 1, the value of x is:", "o": ["3", "2", "4", "-2"], "a": 0}, {"s": "Arithmetic", "q": "The area of a circle is 154 sq cm. Its circumference is:", "o": ["44 cm", "22 cm", "66 cm", "88 cm"], "a": 0}, {"s": "Arithmetic", "q": "A can do a work in 10 days. B is 25% more efficient than A. B alone can finish it in:", "o": ["8 days", "7 days", "9 days", "6 days"], "a": 0}, {"s": "General Science", "q": "The SI unit of electric current is:", "o": ["Ampere", "Volt", "Ohm", "Watt"], "a": 0}, {"s": "General Science", "q": "Which gas is most abundant in the Earth's atmosphere?", "o": ["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"], "a": 0}, {"s": "General Science", "q": "The chemical formula of common salt is:", "o": ["NaCl", "KCl", "CaCO3", "NaOH"], "a": 0}, {"s": "General Science", "q": "The powerhouse of the cell is:", "o": ["Mitochondria", "Nucleus", "Ribosome", "Golgi body"], "a": 0}, {"s": "General Science", "q": "Which vitamin is produced in the skin on exposure to sunlight?", "o": ["Vitamin D", "Vitamin A", "Vitamin C", "Vitamin B12"], "a": 0}, {"s": "General Science", "q": "The speed of light in vacuum is approximately:", "o": ["3 x 10^8 m/s", "3 x 10^6 m/s", "3 x 10^10 m/s", "3 x 10^5 m/s"], "a": 0}, {"s": "General Science", "q": "Which acid is present in the human stomach?", "o": ["Hydrochloric acid", "Sulphuric acid", "Nitric acid", "Acetic acid"], "a": 0}, {"s": "General Science", "q": "The hardest naturally occurring substance is:", "o": ["Diamond", "Quartz", "Graphite", "Iron"], "a": 0}, {"s": "General Science", "q": "Which planet is known as the Red Planet?", "o": ["Mars", "Venus", "Jupiter", "Mercury"], "a": 0}, {"s": "General Science", "q": "The process by which plants make food is called:", "o": ["Photosynthesis", "Respiration", "Transpiration", "Digestion"], "a": 0}, {"s": "General Science", "q": "The atomic number of carbon is:", "o": ["6", "12", "8", "14"], "a": 0}, {"s": "General Science", "q": "Which blood group is called the universal donor?", "o": ["O negative", "AB positive", "A positive", "B negative"], "a": 0}, {"s": "General Science", "q": "The unit of force is:", "o": ["Newton", "Joule", "Pascal", "Watt"], "a": 0}, {"s": "General Science", "q": "Which organ filters waste from the blood?", "o": ["Kidney", "Liver", "Heart", "Lungs"], "a": 0}, {"s": "General Science", "q": "The pH of pure water at 25 degrees Celsius is:", "o": ["7", "0", "14", "1"], "a": 0}, {"s": "General Science", "q": "Which metal is liquid at room temperature?", "o": ["Mercury", "Iron", "Copper", "Zinc"], "a": 0}, {"s": "General Science", "q": "The law of inertia was given by:", "o": ["Newton", "Galileo", "Einstein", "Archimedes"], "a": 0}, {"s": "General Science", "q": "Deficiency of iron in the human body causes:", "o": ["Anaemia", "Rickets", "Scurvy", "Goitre"], "a": 0}, {"s": "General Science", "q": "Which part of the plant carries water from roots to leaves?", "o": ["Xylem", "Phloem", "Cambium", "Stomata"], "a": 0}, {"s": "General Science", "q": "The chemical symbol for gold is:", "o": ["Au", "Ag", "Gd", "Go"], "a": 0}, {"s": "General Science", "q": "Sound cannot travel through:", "o": ["Vacuum", "Water", "Steel", "Air"], "a": 0}, {"s": "General Science", "q": "Which gland secretes insulin?", "o": ["Pancreas", "Thyroid", "Adrenal", "Pituitary"], "a": 0}, {"s": "General Science", "q": "The number of bones in an adult human body is:", "o": ["206", "201", "210", "300"], "a": 0}, {"s": "General Science", "q": "Ozone layer is present in which layer of the atmosphere?", "o": ["Stratosphere", "Troposphere", "Mesosphere", "Exosphere"], "a": 0}, {"s": "General Science", "q": "Which of the following is a noble gas?", "o": ["Helium", "Hydrogen", "Oxygen", "Chlorine"], "a": 0}, {"s": "History", "q": "The Indus Valley Civilization site of Mohenjo-daro is located in present-day:", "o": ["Pakistan", "India", "Afghanistan", "Iran"], "a": 0}, {"s": "History", "q": "The Battle of Plassey was fought in:", "o": ["1757", "1764", "1857", "1707"], "a": 0}, {"s": "History", "q": "Who founded the Maurya Empire?", "o": ["Chandragupta Maurya", "Ashoka", "Bindusara", "Samudragupta"], "a": 0}, {"s": "History", "q": "The Quit India Movement was launched in:", "o": ["1942", "1930", "1920", "1945"], "a": 0}, {"s": "History", "q": "The First War of Indian Independence took place in:", "o": ["1857", "1859", "1861", "1855"], "a": 0}, {"s": "History", "q": "Who was the first Governor-General of independent India?", "o": ["Lord Mountbatten", "C. Rajagopalachari", "Lord Canning", "Rajendra Prasad"], "a": 0}, {"s": "History", "q": "The Gupta Empire is known as the Golden Age of India mainly because of:", "o": ["Achievements in art, science and literature", "Military conquests", "Maritime trade", "Religious reforms"], "a": 0}, {"s": "History", "q": "The founder of the Mughal Empire in India was:", "o": ["Babur", "Akbar", "Humayun", "Shah Jahan"], "a": 0}, {"s": "History", "q": "The Dandi March was associated with:", "o": ["Salt Satyagraha", "Non-Cooperation Movement", "Khilafat Movement", "Home Rule"], "a": 0}, {"s": "History", "q": "Who wrote the book 'Discovery of India'?", "o": ["Jawaharlal Nehru", "Mahatma Gandhi", "Rabindranath Tagore", "S. Radhakrishnan"], "a": 0}, {"s": "History", "q": "The Harappan civilization was primarily a:", "o": ["Urban civilization", "Nomadic civilization", "Pastoral civilization", "Maritime civilization"], "a": 0}, {"s": "History", "q": "Ashoka embraced Buddhism after the war of:", "o": ["Kalinga", "Panipat", "Plassey", "Haldighati"], "a": 0}, {"s": "History", "q": "The Indian National Congress was founded in:", "o": ["1885", "1857", "1905", "1919"], "a": 0}, {"s": "History", "q": "Who led the Bardoli Satyagraha?", "o": ["Vallabhbhai Patel", "Mahatma Gandhi", "Rajendra Prasad", "C. Rajagopalachari"], "a": 0}, {"s": "History", "q": "The Revolt of 1857 began at:", "o": ["Meerut", "Delhi", "Kanpur", "Jhansi"], "a": 0}, {"s": "History", "q": "The Great Bath was found at which Indus Valley site?", "o": ["Mohenjo-daro", "Harappa", "Lothal", "Kalibangan"], "a": 0}, {"s": "History", "q": "Who was known as the 'Iron Man of India'?", "o": ["Vallabhbhai Patel", "Bhagat Singh", "Subhas Chandra Bose", "Lala Lajpat Rai"], "a": 0}, {"s": "History", "q": "The Simon Commission was appointed in:", "o": ["1927", "1919", "1935", "1942"], "a": 0}, {"s": "History", "q": "The Vijayanagara Empire was founded by:", "o": ["Harihara and Bukka", "Krishnadevaraya", "Pulakeshin II", "Rajaraja Chola"], "a": 0}, {"s": "History", "q": "The Jallianwala Bagh massacre took place in:", "o": ["1919", "1920", "1918", "1922"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Tropic of Cancer passes through how many Indian states?", "o": ["8", "7", "9", "6"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The highest peak in India is:", "o": ["Kanchenjunga", "Mount Everest", "Nanda Devi", "K2"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "Which river is known as the 'Sorrow of Bihar'?", "o": ["Kosi", "Damodar", "Son", "Gandak"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Indian Constitution was adopted on:", "o": ["26 November 1949", "15 August 1947", "26 January 1950", "9 December 1946"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Fundamental Duties were added to the Constitution by which amendment?", "o": ["42nd Amendment", "44th Amendment", "52nd Amendment", "73rd Amendment"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Rajya Sabha can have a maximum of how many members?", "o": ["250", "245", "238", "260"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "Which article of the Constitution deals with the Right to Constitutional Remedies?", "o": ["Article 32", "Article 21", "Article 14", "Article 19"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Reserve Bank of India was nationalised in:", "o": ["1949", "1935", "1955", "1969"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "Which is the largest producer of coffee in India?", "o": ["Karnataka", "Kerala", "Tamil Nadu", "Andhra Pradesh"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Deccan Plateau is bounded by which mountain ranges?", "o": ["Western and Eastern Ghats", "Himalayas and Aravallis", "Vindhyas and Satpuras", "Nilgiris and Cardamom"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Directive Principles of State Policy are inspired by the Constitution of:", "o": ["Ireland", "USA", "UK", "Canada"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "Who is the constitutional head of the Indian State?", "o": ["President", "Prime Minister", "Chief Justice", "Speaker"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Green Revolution in India was associated with:", "o": ["Food grain production", "Milk production", "Fish production", "Oilseed production"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "Which state has the longest coastline in India?", "o": ["Gujarat", "Tamil Nadu", "Andhra Pradesh", "Maharashtra"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Finance Commission is constituted under which article?", "o": ["Article 280", "Article 324", "Article 356", "Article 370"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Indian monsoon is caused mainly by:", "o": ["Differential heating of land and sea", "Ocean currents", "Earthquakes", "Volcanic activity"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "Which sector contributes the largest share to India's GDP?", "o": ["Services", "Agriculture", "Manufacturing", "Mining"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The concept of 'Basic Structure' of the Constitution was propounded in:", "o": ["Kesavananda Bharati case", "Golaknath case", "Minerva Mills case", "Maneka Gandhi case"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Chilika Lake is located in:", "o": ["Odisha", "West Bengal", "Andhra Pradesh", "Tamil Nadu"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "Which of the following is a direct tax?", "o": ["Income tax", "GST", "Customs duty", "Excise duty"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Preamble of the Indian Constitution declares India as a:", "o": ["Sovereign Socialist Secular Democratic Republic", "Federal Monarchy", "Unitary State", "Confederation"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The largest desert in India is:", "o": ["Thar", "Rann of Kutch", "Ladakh", "Deccan"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "NITI Aayog replaced which body in 2015?", "o": ["Planning Commission", "Finance Commission", "Election Commission", "National Development Council"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "Which of the following crops is a kharif crop?", "o": ["Rice", "Wheat", "Mustard", "Gram"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The Speaker of the Lok Sabha is elected by:", "o": ["Members of the Lok Sabha", "The President", "The Prime Minister", "Both Houses of Parliament"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The 'Himalayan rivers' are mainly fed by:", "o": ["Glaciers and snowmelt", "Rainwater only", "Groundwater", "Lakes"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "India's first Five Year Plan focused mainly on:", "o": ["Agriculture", "Heavy industry", "Services", "Defence"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "Which schedule of the Constitution deals with languages?", "o": ["Eighth Schedule", "Seventh Schedule", "Ninth Schedule", "Tenth Schedule"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "The 'Ring of Fire' is associated with:", "o": ["Pacific Ocean", "Atlantic Ocean", "Indian Ocean", "Arctic Ocean"], "a": 0}, {"s": "Geography, Polity & Economy", "q": "Fiscal deficit is the difference between:", "o": ["Total expenditure and total receipts excluding borrowings", "Revenue and capital expenditure", "Exports and imports", "Tax and non-tax revenue"], "a": 0}, {"s": "Current Affairs", "q": "The 2024 Summer Olympics were held in:", "o": ["Paris", "Tokyo", "Los Angeles", "London"], "a": 0}, {"s": "Current Affairs", "q": "India's G20 presidency in 2023 was themed:", "o": ["Vasudhaiva Kutumbakam", "One Earth One Family", "Sabka Saath Sabka Vikas", "Digital India"], "a": 0}, {"s": "Current Affairs", "q": "Chandrayaan-3 landed near which lunar region?", "o": ["South Pole", "North Pole", "Equator", "Far side"], "a": 0}, {"s": "Current Affairs", "q": "The Aditya-L1 mission is designed to study:", "o": ["The Sun", "Mars", "Venus", "The Moon"], "a": 0}, {"s": "Current Affairs", "q": "The headquarters of the International Court of Justice is in:", "o": ["The Hague", "Geneva", "New York", "Paris"], "a": 0}, {"s": "Current Affairs", "q": "COP28 was hosted by:", "o": ["United Arab Emirates", "Egypt", "United Kingdom", "Brazil"], "a": 0}, {"s": "Current Affairs", "q": "The Nobel Peace Prize 2024 was awarded to Nihon Hidankyo, an organisation from:", "o": ["Japan", "Norway", "Iran", "Ukraine"], "a": 0}, {"s": "Current Affairs", "q": "Which country hosted the 2023 Cricket World Cup?", "o": ["India", "Australia", "England", "South Africa"], "a": 0}, {"s": "Current Affairs", "q": "The BRICS grouping expanded in 2024 to include:", "o": ["Egypt, Ethiopia, Iran and UAE", "Saudi Arabia and Turkey", "Mexico and Argentina", "Indonesia and Vietnam"], "a": 0}, {"s": "Current Affairs", "q": "India's UPI payment system was developed by:", "o": ["NPCI", "RBI", "SEBI", "SBI"], "a": 0}, {"s": "Current Affairs", "q": "The 'Mission Divyastra' test conducted by India was related to:", "o": ["Agni-5 MIRV", "Gaganyaan", "Tejas fighter jet", "INS Vikrant"], "a": 0}, {"s": "Current Affairs", "q": "The 2026 Winter Olympics are scheduled to be held in:", "o": ["Milan-Cortina, Italy", "Beijing, China", "Oslo, Norway", "Sapporo, Japan"], "a": 0}, {"s": "Current Affairs", "q": "Which organisation publishes the Human Development Index?", "o": ["UNDP", "World Bank", "IMF", "WHO"], "a": 0}, {"s": "Current Affairs", "q": "The current Secretary-General of the United Nations is:", "o": ["Antonio Guterres", "Ban Ki-moon", "Kofi Annan", "Boutros Boutros-Ghali"], "a": 0}, {"s": "Current Affairs", "q": "India's first solar observatory mission is:", "o": ["Aditya-L1", "Mangalyaan", "AstroSat", "Chandrayaan-2"], "a": 0}, {"s": "Current Affairs", "q": "The 'PM Surya Ghar: Muft Bijli Yojana' aims to provide:", "o": ["Free electricity through rooftop solar", "Free LPG cylinders", "Free water connections", "Free internet"], "a": 0}, {"s": "Current Affairs", "q": "Which country hosted the 2023 G20 Summit?", "o": ["India", "Indonesia", "Italy", "Brazil"], "a": 0}, {"s": "Current Affairs", "q": "The 'Bharat Ratna' is India's:", "o": ["Highest civilian award", "Highest military award", "Highest literary award", "Highest sports award"], "a": 0}, {"s": "Current Affairs", "q": "The World Health Organization is headquartered in:", "o": ["Geneva", "New York", "Paris", "Rome"], "a": 0}, {"s": "Current Affairs", "q": "The 'Make in India' initiative was launched in:", "o": ["2014", "2015", "2016", "2013"], "a": 0}, {"s": "Reasoning", "q": "Find the next number in the series: 2, 6, 12, 20, 30, ?", "o": ["42", "40", "36", "44"], "a": 0}, {"s": "Reasoning", "q": "If CAT is coded as 3-1-20, how is DOG coded?", "o": ["4-15-7", "4-14-7", "3-15-7", "4-15-6"], "a": 0}, {"s": "Reasoning", "q": "Pointing to a man, Ravi said, 'He is the son of my mother's only brother.' How is the man related to Ravi?", "o": ["Cousin", "Brother", "Uncle", "Nephew"], "a": 0}, {"s": "Reasoning", "q": "Find the odd one out: 3, 5, 7, 9, 11", "o": ["9", "3", "5", "11"], "a": 0}, {"s": "Reasoning", "q": "If in a certain code MONDAY is written as NPOEBZ, how is FRIDAY written?", "o": ["GSJEBZ", "GSJDBZ", "GSIEBZ", "GSJEBY"], "a": 0}, {"s": "Reasoning", "q": "Complete the series: Z, X, V, T, ?", "o": ["R", "S", "Q", "P"], "a": 0}, {"s": "Reasoning", "q": "A is the father of B. B is the sister of C. C is the son of D. How is D related to A?", "o": ["Wife", "Mother", "Sister", "Daughter"], "a": 0}, {"s": "Reasoning", "q": "Which number replaces the question mark? 8 : 64 :: 12 : ?", "o": ["144", "124", "132", "148"], "a": 0}, {"s": "Reasoning", "q": "Five friends sit in a row. P is to the right of Q, R is to the left of Q, S is to the right of P. Who is in the middle?", "o": ["Q", "P", "R", "S"], "a": 0}, {"s": "Reasoning", "q": "If South-East becomes North, then North-East becomes:", "o": ["West", "East", "South", "North-West"], "a": 0}, {"s": "Reasoning", "q": "Find the missing term: 1, 4, 9, 16, 25, ?", "o": ["36", "35", "49", "30"], "a": 0}, {"s": "Reasoning", "q": "Statement: All pens are books. Some books are tables. Conclusion: Some pens are tables.", "o": ["Does not follow", "Follows", "Either follows", "Both follow"], "a": 0}, {"s": "Reasoning", "q": "A clock shows 3:30. What is the angle between the hour and minute hands?", "o": ["75 degrees", "90 degrees", "60 degrees", "85 degrees"], "a": 0}, {"s": "Reasoning", "q": "If 5 + 3 = 28, 7 + 4 = 77, then 9 + 5 = ?", "o": ["126", "120", "116", "130"], "a": 0}, {"s": "Reasoning", "q": "Arrange in logical order: 1. Seed 2. Tree 3. Fruit 4. Flower 5. Plant", "o": ["1-5-2-4-3", "1-2-5-4-3", "1-5-4-2-3", "1-4-5-2-3"], "a": 0}, {"s": "Reasoning", "q": "Which word cannot be formed from the letters of 'TRANSPORT'?", "o": ["SPORT", "PART", "START", "PLANT"], "a": 0}, {"s": "Reasoning", "q": "A man walks 5 km north, turns right and walks 3 km, then turns right and walks 5 km. How far is he from the start?", "o": ["3 km", "5 km", "8 km", "2 km"], "a": 0}, {"s": "Reasoning", "q": "Find the odd one out: Square, Rectangle, Rhombus, Triangle", "o": ["Triangle", "Square", "Rectangle", "Rhombus"], "a": 0}, {"s": "Reasoning", "q": "If TODAY is coded as UQEBZ, then YESTERDAY is coded as:", "o": ["ZFUUFSEBZ", "ZFUFTEBZ", "ZFTUFSEBZ", "ZFUUFSEBY"], "a": 0}, {"s": "Reasoning", "q": "Complete the analogy: Doctor : Hospital :: Teacher : ?", "o": ["School", "Student", "Book", "Class"], "a": 0}, {"s": "Reasoning", "q": "How many triangles are there in a figure formed by a square with both diagonals drawn?", "o": ["8", "4", "6", "10"], "a": 0}, {"s": "Reasoning", "q": "The day after tomorrow is Sunday. What day was yesterday?", "o": ["Thursday", "Wednesday", "Friday", "Saturday"], "a": 0}, {"s": "Reasoning", "q": "If A=1, B=2, ..., Z=26, what is the sum of the letters in 'POLICE'?", "o": ["73", "70", "75", "68"], "a": 0}, {"s": "Reasoning", "q": "Which number is different: 121, 144, 169, 180", "o": ["180", "121", "144", "169"], "a": 0}, {"s": "Reasoning", "q": "In a row of 40 students, Ravi is 12th from the left. What is his position from the right?", "o": ["29th", "28th", "30th", "27th"], "a": 0}, {"s": "Reasoning", "q": "Find the next letter series: A, C, F, J, ?", "o": ["O", "N", "P", "M"], "a": 0}, {"s": "Reasoning", "q": "A is taller than B but shorter than C. D is taller than C. Who is the tallest?", "o": ["D", "C", "A", "B"], "a": 0}, {"s": "Reasoning", "q": "Statement: Some doctors are lawyers. All lawyers are rich. Conclusion: Some doctors are rich.", "o": ["Follows", "Does not follow", "Either follows", "Cannot be determined"], "a": 0}, {"s": "Reasoning", "q": "If 3 pencils cost Rs. 12, how many pencils can be bought for Rs. 60?", "o": ["15", "12", "18", "20"], "a": 0}, {"s": "Reasoning", "q": "Which of the following is the mirror image of 'b'?", "o": ["d", "p", "q", "b"], "a": 0}, {"s": "Telangana", "q": "Telangana was formed as the 29th state of India on:", "o": ["2 June 2014", "1 June 2014", "2 June 2013", "15 August 2014"], "a": 0}, {"s": "Telangana", "q": "The capital of Telangana is:", "o": ["Hyderabad", "Warangal", "Karimnagar", "Nizamabad"], "a": 0}, {"s": "Telangana", "q": "Which river is known as the lifeline of Telangana?", "o": ["Godavari", "Krishna", "Tungabhadra", "Musi"], "a": 0}, {"s": "Telangana", "q": "The Kakatiya dynasty was centered at:", "o": ["Warangal", "Golconda", "Charminar", "Bidar"], "a": 0}, {"s": "Telangana", "q": "The Charminar was built by:", "o": ["Muhammad Quli Qutb Shah", "Ibrahim Qutb Shah", "Aurangzeb", "Nizam-ul-Mulk"], "a": 0}, {"s": "Telangana", "q": "Which district of Telangana is famous for the Ramappa Temple?", "o": ["Mulugu", "Warangal", "Karimnagar", "Khammam"], "a": 0}, {"s": "Telangana", "q": "The Nagarjuna Sagar Dam is built on which river?", "o": ["Krishna", "Godavari", "Musi", "Manjira"], "a": 0}, {"s": "Telangana", "q": "The state animal of Telangana is:", "o": ["Spotted Deer", "Tiger", "Elephant", "Blackbuck"], "a": 0}, {"s": "Telangana", "q": "The Kaleshwaram Lift Irrigation Project is on the:", "o": ["Godavari", "Krishna", "Pennar", "Tungabhadra"], "a": 0}, {"s": "Telangana", "q": "Which city is known as the 'City of Pearls'?", "o": ["Hyderabad", "Secunderabad", "Warangal", "Nizamabad"], "a": 0}, {"s": "Telangana", "q": "The Telangana State Formation Day is celebrated on:", "o": ["June 2", "June 1", "July 2", "May 2"], "a": 0}, {"s": "Telangana", "q": "The Golconda Fort was originally built by the:", "o": ["Kakatiyas", "Qutb Shahis", "Mughals", "Asaf Jahis"], "a": 0}, {"s": "Telangana", "q": "Which is the largest city in Telangana by population?", "o": ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar"], "a": 0}, {"s": "Telangana", "q": "The famous Bathukamma festival is celebrated mainly by:", "o": ["Women", "Children", "Farmers", "Soldiers"], "a": 0}, {"s": "Telangana", "q": "Which national park is located in Telangana?", "o": ["Kawal Tiger Reserve", "Kaziranga", "Gir", "Bandipur"], "a": 0}, {"s": "Telangana", "q": "The first Chief Minister of Telangana was:", "o": ["K. Chandrashekar Rao", "N. Chandrababu Naidu", "Y. S. Rajasekhara Reddy", "K. Rosaiah"], "a": 0}, {"s": "Telangana", "q": "Telangana shares its longest border with which state?", "o": ["Andhra Pradesh", "Maharashtra", "Karnataka", "Chhattisgarh"], "a": 0}, {"s": "Telangana", "q": "The Hussain Sagar lake was built by:", "o": ["Ibrahim Quli Qutb Shah", "Muhammad Quli Qutb Shah", "Nizam Ali Khan", "Akbar"], "a": 0}, {"s": "Telangana", "q": "Which mineral is Telangana a leading producer of?", "o": ["Coal", "Gold", "Diamond", "Petroleum"], "a": 0}, {"s": "Telangana", "q": "The Sammakka Saralamma Jatara is held in which district?", "o": ["Mulugu", "Warangal", "Khammam", "Adilabad"], "a": 0}];
+const DURATION = 3*60*60;
+let answers = {}, review = {}, visited = {}, times = {};
+let current = 0, secondsLeft = DURATION, tick = null, qStart = null, submitted = false;
+
+function fmtClock(s){
+  const h=String(Math.floor(s/3600)).padStart(2,'0');
+  const m=String(Math.floor(s%3600/60)).padStart(2,'0');
+  const x=String(s%60).padStart(2,'0');
+  return h+':'+m+':'+x;
+}
+function fmtTime(ms){
+  const s=Math.round(ms/1000);
+  if(s<60) return s+'s';
+  return Math.floor(s/60)+'m '+(s%60)+'s';
+}
+
+function startExam(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  buildPalette();
+  renderQuestion();
+  tick = setInterval(()=>{
+    secondsLeft--;
+    const t=document.getElementById('timer');
+    t.textContent=fmtClock(secondsLeft);
+    if(secondsLeft<=300) t.classList.add('warn');
+    if(secondsLeft<=0){ clearInterval(tick); submitExam(true); }
+  },1000);
+}
+
+function buildPalette(){
+  const p=document.getElementById('palette');
+  p.innerHTML='';
+  QUESTIONS.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.className='gbtn'; b.textContent=i+1;
+    b.onclick=()=>goTo(i);
+    p.appendChild(b);
+  });
+}
+
+function paintPalette(){
+  document.querySelectorAll('.gbtn').forEach((b,i)=>{
+    b.className='gbtn';
+    if(answers[i]!==undefined) b.classList.add('answered');
+    if(review[i]) b.classList.add('review');
+    if(i===current) b.classList.add('current');
+    if(visited[i]) b.title='Visited';
+  });
+}
+
+function renderQuestion(){
+  if(qStart!==null && !submitted){
+    times[current]=(times[current]||0)+(Date.now()-qStart);
+  }
+  qStart=Date.now();
+  visited[current]=true;
+  const q=QUESTIONS[current];
+  document.getElementById('subjectPill').textContent=q.s;
+  document.getElementById('qCounter').textContent=(current+1)+' / '+QUESTIONS.length;
+  document.getElementById('progressText').textContent='Question '+(current+1)+' of '+QUESTIONS.length;
+  document.getElementById('qText').textContent=q.q;
+  const box=document.getElementById('options');
+  box.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const d=document.createElement('div');
+    d.className='option'+(answers[current]===i?' selected':'');
+    d.innerHTML='<div class="key">'+String.fromCharCode(65+i)+'</div><span class="txt">'+escapeHtml(opt)+'</span>';
+    d.onclick=()=>{ answers[current]=i; renderQuestion(); paintPalette(); };
+    box.appendChild(d);
+  });
+  document.getElementById('reviewBtn').textContent=review[current]?'Unmark Review':'Mark for Review';
+  paintPalette();
+}
+function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function goTo(i){ if(i<0||i>=QUESTIONS.length) return; current=i; renderQuestion(); }
+function nextQ(){ if(current<QUESTIONS.length-1) goTo(current+1); else alert('This is the last question. You can submit the test.'); }
+function prevQ(){ if(current>0) goTo(current-1); }
+function clearResponse(){ delete answers[current]; renderQuestion(); paintPalette(); }
+function toggleReview(){ review[current]=!review[current]; renderQuestion(); paintPalette(); }
+
+function askSubmit(){
+  const attempted=Object.keys(answers).length;
+  if(confirm('Submit the test now?\n\nAttempted: '+attempted+' / 200\nUnattempted: '+(200-attempted))){
+    submitExam(false);
+  }
+}
+
+function submitExam(auto){
+  if(submitted) return;
+  submitted=true;
+  if(tick) clearInterval(tick);
+  if(qStart!==null) times[current]=(times[current]||0)+(Date.now()-qStart);
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  calculateAndRender();
+  window.scrollTo(0,0);
+}
+
+let RESULT={};
+function calculateAndRender(){
+  let correct=0,wrong=0,skip=0,score=0,totalTime=0;
+  const sections={};
+  const details=[];
+  QUESTIONS.forEach((q,i)=>{
+    const t=times[i]||0; totalTime+=t;
+    const chosen=answers[i];
+    let status='skip';
+    if(chosen===undefined) skip++;
+    else if(chosen===q.a){ correct++; score+=1; status='correct'; }
+    else { wrong++; score-=0.20; status='wrong'; }
+    if(!sections[q.s]) sections[q.s]={total:0,correct:0,wrong:0,skip:0,time:0};
+    const s=sections[q.s];
+    s.total++; s.time+=t;
+    if(status==='correct') s.correct++;
+    else if(status==='wrong') s.wrong++;
+    else s.skip++;
+    details.push({i,q,chosen,status,t});
+  });
+  score=Math.max(0,Math.round(score*100)/100);
+  const attempted=correct+wrong;
+  const accuracy=attempted?Math.round(correct/attempted*1000)/10:0;
+  RESULT={correct,wrong,skip,score,accuracy,totalTime,sections,details};
+
+  document.getElementById('rScore').textContent=score.toFixed(2);
+  document.getElementById('rScoreSub').textContent='out of 200 · '+Math.round(score/2*10)/10+'%';
+  document.getElementById('rCorrect').textContent=correct;
+  document.getElementById('rWrong').textContent=wrong;
+  document.getElementById('rSkip').textContent=skip;
+  document.getElementById('rAccuracy').textContent=accuracy+'%';
+
+  renderInsights(sections);
+  renderSpeed(details,totalTime);
+  renderSections(sections);
+  renderSpeedTable(details);
+  renderReview(details);
+}
+
+function verdict(acc){ return acc>=70?['good','Strength']:acc>=50?['mid','Average']:['bad','Weak']; }
+
+function renderInsights(sec){
+  const box=document.getElementById('insights'); box.innerHTML='';
+  const arr=Object.entries(sec).map(([name,s])=>{
+    const att=s.correct+s.wrong;
+    const acc=att?Math.round(s.correct/att*100):0;
+    return {name,acc,total:s.total,correct:s.correct,att};
+  }).sort((a,b)=>b.acc-a.acc);
+  const strong=arr.filter(x=>x.acc>=70), weak=arr.filter(x=>x.acc<50);
+  if(strong.length){
+    box.innerHTML+='<div class="insight good"><b>Strengths:</b> '+strong.map(x=>x.name+' ('+x.acc+'%)').join(', ')+'. Keep revising these lightly to hold your edge.</div>';
+  }
+  if(weak.length){
+    box.innerHTML+='<div class="insight bad"><b>Weak areas:</b> '+weak.map(x=>x.name+' ('+x.acc+'%)').join(', ')+'. Focus your next 2 weeks on these sections.</div>';
+  }
+  if(!strong.length && !weak.length){
+    box.innerHTML+='<div class="insight neutral">Your performance is balanced across sections. Push accuracy above 70% in at least four sections to build a clear strength zone.</div>';
+  }
+  const best=arr[0], worst=arr[arr.length-1];
+  if(best) box.innerHTML+='<div class="insight neutral"><b>Most accurate:</b> '+best.name+' ('+best.acc+'%). <b>Least accurate:</b> '+worst.name+' ('+worst.acc+'%).</div>';
+}
+
+function renderSpeed(details,total){
+  const att=details.filter(d=>d.status!=='skip');
+  const avg=att.length?att.reduce((a,b)=>a+b.t,0)/att.length:0;
+  const fastest=details.reduce((a,b)=>a.t<b.t?a:b,details[0]);
+  const slowest=details.reduce((a,b)=>a.t>b.t?a:b,details[0]);
+  const used=total/1000;
+  document.getElementById('speedBox').innerHTML=
+    '<div class="insight neutral"><b>Total time used:</b> '+fmtTime(total)+' of 3 hours. Average '+fmtTime(avg)+' per attempted question.</div>'+
+    '<div class="insight good"><b>Fastest question:</b> Q'+(fastest.i+1)+' in '+fmtTime(fastest.t)+' ('+fastest.q.s+').</div>'+
+    '<div class="insight bad"><b>Slowest question:</b> Q'+(slowest.i+1)+' in '+fmtTime(slowest.t)+' ('+slowest.q.s+'). Review whether this was a time trap.</div>'+
+    '<div class="insight neutral">Ideal pace is about 54 seconds per question to finish 200 questions in 180 minutes. You averaged '+Math.round(used/Math.max(1,att.length))+' seconds per attempted question.</div>';
+}
+
+function renderSections(sec){
+  const tb=document.getElementById('sectionTable'); tb.innerHTML='';
+  Object.entries(sec).forEach(([name,s])=>{
+    const att=s.correct+s.wrong;
+    const acc=att?Math.round(s.correct/att*1000)/10:0;
+    const marks=(s.correct-s.wrong*0.2);
+    const [cls,label]=verdict(acc);
+    tb.innerHTML+='<tr><td><b>'+name+'</b></td><td>'+s.total+'</td><td>'+att+'</td><td>'+s.correct+'</td><td>'+s.wrong+'</td>'+
+      '<td><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1"><i style="width:'+acc+'%;background:'+(acc>=70?'#16a34a':acc>=50?'#f59e0b':'#dc2626')+'"></i></div>'+acc+'%</div></td>'+
+      '<td>'+marks.toFixed(2)+'</td><td>'+fmtTime(s.time/Math.max(1,s.total))+'</td><td><span class="tag '+cls+'">'+label+'</span></td></tr>';
+  });
+}
+
+function renderSpeedTable(details){
+  const tb=document.getElementById('speedTable'); tb.innerHTML='';
+  const max=Math.max(...details.map(d=>d.t),1);
+  details.forEach(d=>{
+    const pct=Math.round(d.t/max*100);
+    const color=d.t>90000?'#dc2626':d.t>54000?'#f59e0b':'#16a34a';
+    const status=d.status==='correct'?'<span class="tag good">Correct</span>':d.status==='wrong'?'<span class="tag bad">Wrong</span>':'<span class="tag mid">Skipped</span>';
+    tb.innerHTML+='<tr><td>'+d.i+1+'</td><td>'+d.q.s+'</td><td>'+status+'</td><td>'+fmtTime(d.t)+'</td>'+
+      '<td><div class="bar"><i style="width:'+Math.max(3,pct)+'%;background:'+color+'"></i></div></td></tr>';
+  });
+}
+
+let allDetails=[];
+function renderReview(details){
+  allDetails=details;
+  const list=document.getElementById('reviewList'); list.innerHTML='';
+  details.forEach(d=>{
+    const div=document.createElement('div');
+    div.className='review-item '+d.status;
+    const chosen=d.chosen===undefined?'Not attempted':String.fromCharCode(65+d.chosen)+'. '+d.q.o[d.chosen];
+    const correct=String.fromCharCode(65+d.q.a)+'. '+d.q.o[d.q.a];
+    let opts='';
+    d.q.o.forEach((o,i)=>{
+      let cls='';
+      if(i===d.q.a) cls='right';
+      else if(i===d.chosen) cls='wrong';
+      opts+='<div class="'+cls+'">'+String.fromCharCode(65+i)+'. '+escapeHtml(o)+'</div>';
+    });
+    div.innerHTML='<div class="rev-top"><span><b>Q'+(d.i+1)+'</b> · '+d.q.s+'</span><span>Time: '+fmtTime(d.t)+'</span></div>'+
+      '<div class="rev-q">'+escapeHtml(d.q.q)+'</div><div class="rev-opts">'+opts+'</div>'+
+      '<div style="margin-top:8px;font-size:12.5px;color:#6b7280">Your answer: <b>'+escapeHtml(chosen)+'</b> · Correct: <b>'+escapeHtml(correct)+'</b></div>';
+    list.appendChild(div);
+  });
+}
+
+function filterReview(f,btn){
+  document.querySelectorAll('.filter-row .chip').forEach(c=>c.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderReview(f==='all'?allDetails:allDetails.filter(d=>d.status===f));
+}
+
+function restart(){ location.reload(); }
+</script>
+</body>
+</html>
